@@ -37,8 +37,32 @@
       <div class="text-center">
         <h1 class="banner-heading mb-3">Get Delicious Food Anytime</h1>
         <p class="banner-caption mb-4">Eat Smart & Healthy</p>
-        <button class="custom-button">View Menu</button>
-        <button class="custom-outline-button">Order Now</button>
+        <div class="search-container mb-4">
+          <input type="text" class="search-input" placeholder="Search food..." id="searchInput">
+          <button class="search-button" id="searchBtn">Search</button>
+        </div>
+        <div class="menu-dropdown d-none" id="menuDropdown">
+          <div class="menu-dropdown-content">
+            <div class="menu-option" data-menu="Non-Veg Starters">Non-Veg Starters</div>
+            <div class="menu-option" data-menu="Veg Starters">Veg Starters</div>
+            <div class="menu-option" data-menu="Soups">Soups</div>
+            <div class="menu-option" data-menu="Fish & Sea food">Fish & Sea food</div>
+            <div class="menu-option" data-menu="Main Course">Main Course</div>
+            <div class="menu-option" data-menu="Noodles">Noodles</div>
+            <div class="menu-option" data-menu="Salads">Salads</div>
+            <div class="menu-option" data-menu="Desserts">Desserts</div>
+          </div>
+        </div>
+        <button class="custom-button" id="viewMenuBtn">View Menu</button>
+        <button class="custom-outline-button" id="orderNowBtn">Order Now</button>
+      </div>
+      <div class="scroll-down-indicator" id="scrollIndicator">
+        <span class="scroll-text">Scroll Down</span>
+        <div class="scroll-arrow">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
     </div>
     <div class="wcu-section pt-5 pb-5" id="wcuSection">
@@ -348,7 +372,7 @@
                         Gift Voucher
                       </h5>
                       <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true"> & times;</span>
                       </button>
                     </div>
                     <div class="modal-body">
@@ -384,15 +408,18 @@
           </div>
           <div class="col-12">
             <div class="d-flex flex-row justify-content-center">
-              <div class="follow-us-icon-container">
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="follow-us-icon-container twitter-link">
                 <i class="fab fa-twitter icon"></i>
-              </div>
-              <div class="follow-us-icon-container">
+                <span class="social-label">Twitter</span>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="follow-us-icon-container instagram-link">
                 <i class="fab fa-instagram icon"></i>
-              </div>
-              <div class="follow-us-icon-container">
+                <span class="social-label">Instagram</span>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="follow-us-icon-container facebook-link">
                 <i class="fab fa-facebook icon"></i>
-              </div>
+                <span class="social-label">Facebook</span>
+              </a>
             </div>
           </div>
         </div>
@@ -415,4 +442,54 @@
       </div>
     </div>
   </body>
+  <script>
+    const searchBtn = document.getElementById("searchBtn");
+    const menuDropdown = document.getElementById("menuDropdown");
+    const menuOptions = document.querySelectorAll(".menu-option");
+    const searchInput = document.getElementById("searchInput");
+    const viewMenuBtn = document.getElementById("viewMenuBtn");
+    const orderNowBtn = document.getElementById("orderNowBtn");
+    const scrollIndicator = document.getElementById("scrollIndicator");
+
+    // Toggle menu dropdown when search button is clicked
+    searchBtn.addEventListener("click", () => {
+      menuDropdown.classList.toggle("d-none");
+    });
+
+    // Close dropdown when a menu option is selected
+    menuOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        const selectedMenu = option.getAttribute("data-menu");
+        searchInput.value = selectedMenu;
+        menuDropdown.classList.add("d-none");
+      });
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-container") && !e.target.closest(".menu-dropdown")) {
+        menuDropdown.classList.add("d-none");
+      }
+    });
+
+    // Smooth scroll to menu section when "View Menu" or "Order Now" is clicked
+    const scrollToMenu = () => {
+      const menuSection = document.getElementById("exploreMenuSection");
+      menuSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    viewMenuBtn.addEventListener("click", scrollToMenu);
+    orderNowBtn.addEventListener("click", scrollToMenu);
+
+    // Hide scroll indicator on scroll
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 100) {
+        scrollIndicator.style.opacity = "0";
+        scrollIndicator.style.pointerEvents = "none";
+      } else {
+        scrollIndicator.style.opacity = "1";
+        scrollIndicator.style.pointerEvents = "auto";
+      }
+    });
+  </script>
 </html>
